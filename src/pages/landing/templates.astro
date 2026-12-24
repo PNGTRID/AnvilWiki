@@ -9,7 +9,6 @@
  * src/pages/landing/).
  */
 import LandingLayout from '~/components/landing/LandingLayout.astro';
-import AdsterraSlotPair from '~/components/ads/AdsterraSlotPair.astro';
 import TemplatesPage from '~/components/landing/TemplatesPage.astro';
 import { templatesContent } from '~/config/landing-templates';
 import { siteUrl } from '~/config/site';
@@ -28,8 +27,5 @@ const alternates = [
   pageDescription={t.subtitle}
   togglePath="/zh/landing/templates/"
 >
-  {/* Adsterra pair: 728×90 above the cards, responsive native after them. */}
-  <AdsterraSlotPair>
-    <TemplatesPage t={t} />
-  </AdsterraSlotPair>
+  <TemplatesPage t={t} />
 </LandingLayout>

@@ -6,7 +6,6 @@
  * landing layer by apply-template (lives under src/pages/landing/).
  */
 import LandingLayout from '~/components/landing/LandingLayout.astro';
-import AdsterraSlotPair from '~/components/ads/AdsterraSlotPair.astro';
 import CommunityHighlights from '~/components/landing/CommunityHighlights.astro';
 import Community from '~/components/landing/Community.astro';
 import { landingContent } from '~/config/landing';
@@ -27,10 +26,7 @@ const alternates = [
   togglePath="/zh/landing/community/"
   wide
 >
-  {/* Adsterra pair: 728×90 above the digest, responsive native after it. */}
-  <AdsterraSlotPair>
-    <CommunityHighlights t={t} />
-  </AdsterraSlotPair>
+  <CommunityHighlights t={t} />
   <!-- Floating WeChat QR — the page copy points at the bottom-right QR, so
        this page mounts the float itself (landing index does the same). -->
   <Community t={t} />

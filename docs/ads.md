@@ -1,13 +1,12 @@
 # 广告变现:什么时候接、怎么接、钱怎么收
 
 > 模板广告位的**接入操作**(AdSense 4 个环境变量、Cloudflare 里填哪里)见站内[学习手册 · 课 22「开广告:时机与接入」](https://anvil.wiki/zh/landing/docs/enable-ads)和 [deployment.md 环境变量清单](deployment.md#环境变量清单)。
-> 本文解决剩下的四个实战问题:**什么时候把广告打开**(时机错了会掉排名)、**AdSense 的钱怎么进国内银行卡**(三道验证 + 电汇)、**Adsterra 怎么从注册接到上线**(格式取舍 + 与 AdSense 共存的红线)、**广告平台怎么随流量升级**(起步/进阶/成熟三档 + 游戏垂直网络)。
+> 本文解决剩下的三个实战问题:**什么时候把广告打开**(时机错了会掉排名)、**AdSense 的钱怎么进国内银行卡**(三道验证 + 电汇)、**广告平台怎么随流量升级**(起步/进阶/成熟三档 + 游戏垂直网络)。
 
 ## 你的广告开关在哪(30 秒背景)
 
 模板内置 3 个广告位(Sticky 粘底 / Sidebar 侧栏 / InContent 文中),由 `PUBLIC_ADSENSE_CLIENT` + 3 个 slot 环境变量控制,**留空 = 不渲染,默认全关**。这个"默认关"正是为下面的时机策略设计的——站可以先干净上线,时机到了再填变量打开。
 
-AdSense 之外的常用备选是 Adsterra(审核快、零流量门槛),它的广告单元是一段独立脚本,在你自己的 fork 里粘到对应位置即可——具体粘哪、怎么和模板 3 个 AdSense 位共存,见本文第三节。
 
 ---
 
@@ -97,144 +96,14 @@ AdSense 审核通过、广告上线,后台开始积累余额——但从"后台�
 
 ---
 
-## 三、Adsterra 接入:从注册到广告上线
-
-Adsterra 是 AdSense 之外最常用的备选:**零流量门槛、审核分钟级、USDT $100 起付**。三种典型用法:
-
-- **AdSense 被拒 / 还在审核等待期**:先挂 Adsterra 回血,过了再切换或共存
-- **站还太小,AdSense 收入可怜**:Adsterra 不挑流量
-- **完全不想依赖 Google**:Adsterra 一条龙(广告 + 第五节同层的备胎平台)
-
-### 注册和加站(10 分钟)
-
-1. 打开 [Adsterra 注册入口](https://beta.publishers.adsterra.com/referral/tF1usSmNwD) → 右上角 **Sign Up** → 身份选 **Publisher**
-2. 去邮箱点验证链接,进后台
-3. **Websites → Add Website**:填你的域名、选网站分类(游戏站选 Games 或 Entertainment)、勾选想要的广告格式
-4. 等审核——官方口径 **5-10 分钟**(自动化审核),慢则几小时。**没有最低流量要求**;被拒基本只有三种原因:违法/成人内容、误导性内容、采集拼凑的垃圾内容——认真写攻略的站不会踩
-5. 通过后,每种格式各拿到一段代码片段
-
-> **透明披露**:上面的注册入口(以及第五节平台表里的 Adsterra 链接)是 AnvilWiki 的**推荐链接**:通过它注册,Adsterra 会按官方推荐计划把被推荐发布者收入的 5% 终身返佣给本项目——奖励由 Adsterra 侧支付,不影响你的收益和账号条件([官方说明](https://adsterra.com/blog/extra-income-with-adsterra-referral-program/))。介意的话直接访问 [adsterra.com](https://adsterra.com) 注册,流程完全一样。
-
-### 广告格式怎么选
-
-| 格式 | 是什么 | 单价量级 | 体验伤害 | 对本站的建议 |
-| --- | --- | --- | --- | --- |
-| **Banner** | 常规横幅(300×250 / 320×50 / 728×90 等标准尺寸) | CPM 约 $2-10,随地区浮动 | 低 | **首选**,和模板广告位同性质 |
-| **Direct Link** | 一条纯 URL,点了跳广告页;放哪都行(文中、按钮、社媒) | CPM/CPA 混合计价 | 零(不放就不存在) | 灵活零成本,适合嵌在"相关工具/下载"类链接位 |
-| **In-Page Push** | 页面内小卡片通知样式,不弹窗 | CPC/CPM/CPA | 中低 | 可选的补充格式 |
-| **Social Bar** | Adsterra 独有,in-page push 加强版(插屏+横幅组合模板) | 高于普通 banner | 中 | 流量起来后再试,小站先别 |
-| **Popunder** | 打开/关闭页面时在背后弹整页 | CPM 全格式最高(部分国家/品类极高) | **高** | **挂 AdSense 的站禁用**,见下方红线 |
-
-新手公式:**一两个 Banner + 一个 Direct Link 起步**,收入曲线稳了再考虑加格式。Adsterra 官方博客推荐的"多 banner + Social Bar + Popunder"是追求极限收入的配置,以牺牲体验为代价——游戏攻略站靠 Google 排名吃饭,别学。
-
-### ⚠️ 与 AdSense 共存的红线(必读)
-
-Google 的[广告投放位置政策](https://support.google.com/adsense/answer/1346295?hl=zh-Hans)明确:**挂着 AdSense 的站,不允许触发 popunder(背后弹页)——哪怕弹出的页面里没有 Google 广告也算违规**。轻则停广告展示,重则封 AdSense 账号。所以:
-
-- AdSense + Adsterra **可以共存**,前提是 Adsterra 侧只开 Banner / Direct Link / In-Page Push
-- **Popunder 和 AdSense 二选一**:要么不挂 AdSense 专心跑 Popunder,要么永远别碰这个格式
-- 共存时别把第三方广告做成和 AdSense 一模一样的样式(政策禁止混淆布局)
-- 最后数一下**全页广告总数别超过 4-5 个**:密度过高既是 AdSense 政策风险,也伤排名
-
-### 广告位怎么挂(独立文件 + iframe 隔离,必读)
-
-**不要把 Adsterra 的脚本直接粘进组件源码。** 正确姿势:每个广告位一个独立 html 文件,放 `public/ads/` 目录(自行新建),例如 `public/ads/incontent.html`,文件内容就是 Adsterra 后台拿到的 `<script>` 片段(它自带 `window.atOptions` 配置)。然后在页面里用 iframe 挂载:
-
-```html
-<iframe src="/ads/incontent.html" style="width:100%;max-width:728px;height:90px;border:0"
-  loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-  title="Advertisement"></iframe>
-```
-
-逐参数说清楚为什么这么挂:
-
-- **为什么必须 iframe 隔离**:多个广告位的脚本都用 `window.atOptions` 这个全局变量存配置,直接粘进同一个页面会互相覆盖(串号——A 位拿到 B 位的配置);独立文件各持各的配置,互不干扰
-- **Adsterra 允许这样挂吗(政策边界)**:允许。官方反欺诈政策打击的是「隐形/作弊」三类——1×1 像素隐形 iframe(假装有曝光)、复制或缩放广告码、广告摆在可视视口之外;本节「可见 + 原始尺寸 + 一份代码一个位」的挂法一条不沾(展示型广告渲染时本就自建 iframe,外层再套一层是行业普遍做法)。真正不能进 iframe 的是 **Popunder / Social Bar 这类行为触发型格式**——它们要捕捉主页面的用户交互才能触发,塞进 iframe 要么不响、要么被记无效流量,只能走本节末尾的 head 直贴路
-- **为什么 sandbox 给这四个权限**:`allow-scripts` 广告脚本要跑;`allow-same-origin` 缺了它素材渲染空白(cookie/localStorage 抛异常);`allow-popups allow-forms` 点击交互要用
-- **为什么绝不加 `allow-top-navigation`**:移动端部分创意会试图带着你的整个页面跳走(劫持),这个权限一给就拦不住。劫持的教训同样适用于回报方向:把用户体验砸了,排名迟早还回来
-- **诚实的边界(必读)**:`allow-scripts` + `allow-same-origin` 同开(素材渲染的硬前提,见上条)时,这个 sandbox **不是对抗恶意创意的硬安全边界**——同源素材的脚本可触达父页面 DOM,理论上能绕过沙箱,省略 `allow-top-navigation` 只是导航摩擦而非防线;真隔离要把广告挂到独立源(独立域名)。接受同源挂载的理由:素材由 Adsterra 平台侧投放与审核、贴哪段代码由你自己控制、零成本部署且 fork 可整体清理。若你要挂**不可信来源**的广告代码,请按不可信第三方评估,别套用本节
-- **同意门控(与 AdSense 同门)**:模板的 `AdsterraSlot` 组件在同意横幅激活时(`PUBLIC_GA_ID` 或 `PUBLIC_ADSENSE_CLIENT` 任一非空,即横幅自身的渲染条件)不直接加载 iframe——先挂一个无 `src` 的空框(`data-src` 存真实地址),访客已同意(localStorage 里有 CookieConsent 写入的 `accepted`)或当场点下「同意」(组件派发 `aw:consent-accepted` 事件)后才换成 `src` 开始加载;拒绝或未选择就永不加载,与 GA/AdSense 等 `__awLoadTrackers` 的门控承诺一致。横幅未激活(两个 env 都空,开箱状态)则维持直接加载。注意:上面手写 iframe 的挂法**没有**这层门控,在意合规请把广告位交给 `AdsterraSlot` 组件挂(文章/手册/落地页成对出现的 728×90 + Native 已收敛为 `AdsterraSlotPair`,同意门控由内部 `AdsterraSlot` 自动继承)
-- **移动端 320×50 底部锚位(v2.28.0)**:文章页挂 `MobileAnchorAd`(env `PUBLIC_ADSTERRA_SLOT_STICKY_320X50`),三件套保证不砸阅读体验——①可一键关闭且记忆(localStorage,先例 StickyBanner);②`position: fixed` 零 CLS,显示时给正文加移动端底部内边距,文末内容永不被盖;③与同意门控同门(拒绝/未选连空条都不出)。**顶部粘性仍是有意排除项**(StickyBanner 注释:顶部 320×50 吃掉首屏 ~16%,弹跳驱动)——底部锚位是内容从条上方滚过,阅读流不被打断,这是两者的本质区别
-
-**模板预挂位总清单**(6 单元,均为 env 门控:对应 `PUBLIC_ADSTERRA_SLOT_*` 留空 = 该位零渲染;html 文件也要放进 `public/ads/`,缺文件 iframe 是空框):
-
-| 单元(`public/ads/*.html`) | 尺寸 | 挂载点 |
-|---|---|---|
-| `incontent-728x90` | 728×90(移动端隐藏) | 文章页、手册课页、主落地页(en+zh)、对比页(en+zh)、社群精华(en+zh)——`AdsterraSlotPair` 前置位 |
-| `native-banner` | 响应式 Native(700×240 基准) | 同上成对后置位;文档中心三目录页(en+zh)单独挂;手册课页+主落地页(en+zh)正文区顶部各加挂一个(面包屑/H1 之前,同 700×240 紧凑槽——宽度是载重参数:实测窄于 ~700px 时响应式脚本切成更高的竖排堆叠,560w→525h,「做小」只能靠这档紧凑横排,不能收窄) |
-| `sticky-320x50` | 320×50 | 文章页底部锚位 `MobileAnchorAd`(可关闭/零 CLS/同意门控,见上条) |
-| `sidebar-160x300` | 160×300 | 手册课页目录下粘性 |
-| `sidebar-160x600` | 160×600 | 手册课页左右页边固定(≥1700px 视口,左右各一) |
-| `sidebar-300x250` | 300×250 | **已建未挂载**(示例单元;需要时用 `<AdsterraSlot name="sidebar-300x250" …/>` 自行挂) |
-
-> fork 清理:这 6 个 html 初始化时按**内容**判定清理——把内容换成你自己的广告代码后,重跑 apply-template 不会被误删;仍含模板 demo 单元 key 的原样文件才会被移除。
-
-全站生效格式(Popunder / Social Bar 类)是另一条路:这类**行为触发型**格式必须直接粘进 `src/components/layout/BaseLayout.astro` 的 `<head>`、不能放进 iframe(要捕捉主页面的用户交互才能触发,见上文政策边界条)——但**挂 AdSense 的站禁用 Popunder**(见上节红线),Social Bar 流量起来前也别碰,所以正常路径用不到它。
-
-模板自带的 3 个 AdSense 位**不需要任何改动**——它们由 AdSense 的 4 个环境变量控制,和 Adsterra 的 iframe 互不干扰。
-
-### 怎么验证广告真的在展示
-
-只信两样:**手机关 Wi-Fi 用 4G 流量实测** + **Adsterra 后台的 Impressions 数据**。先排掉两个常见误判:
-
-- 开着代理/电脑环境,广告经常不加载——「后台有数据」不等于正常显示
-- 用无头浏览器/自动化工具测试返回 403,那是 Adsterra 的**反自动化检测**,不是广告坏了,别拿它验证
-
-第三种信号对照:GSC 有点击但 Impressions 很低 → 广告没正常加载(查代理/广告位代码/位置是不是太深滚不到);Impressions 高但收益平 → 先观察一两周再说,别天天换位。
-
----
-
-## 四、Adsterra 收款:两条路线
-
-Adsterra 满 **$100** 起付(USDT 路线;2026 年起**前两笔付款**所有方式放宽到 $20)。收款有两条常用路线,按你对加密货币的接受度选:
-
-| 路线 | 门槛 | 到账形态 | 适合谁 |
-| --- | --- | --- | --- |
-| USDT(经 OKX) | 余额 ≥ $100 | 稳定币,交易所内换汇出金 | 有交易所账号、想快 |
-| Payoneer(欧元账户 + wire transfer) | 余额 ≥ $100(需找客服调) | 直接到 Payoneer,再提现到银行卡 | 不想碰加密货币 |
-
-> 还有更低的官方备选:Paxum $5、PayPal $25、本地货币 $25(数字以 [Adsterra 官方 payout 说明](https://adsterra.com/blog/adsterra-minimum-payout-for-publishers/)实时为准)。
-
-### 路线一:USDT(OKX)
-
-1. OKX App → **充值** → 选 **USDT** → 网络选 **TRC-20** → 复制充值地址(一串 `T` 开头的字符)
-2. Adsterra 后台 → **Payouts** → 添加收款方式 → 选 **USDT (Tether, TRC-20)** → 粘贴地址 → 保存并设为默认
-3. 余额 ≥ $100 后,在 Payouts 页发起提现申请,等审核打币(通常 1-2 个工作日)
-4. USDT 到账 OKX 后,在交易所内卖出提现(换成人民币走 C2C/出金,按平台当时规则)
-
-> ⚠️ 链上转账**不可逆**:Adsterra 提现网络和 OKX 充值地址网络必须是同一个(TRC-20 对 TRC-20),地址复制粘贴后逐位核对再提交。
-
-### 路线二:Payoneer(欧元账户 + wire transfer)
-
-Adsterra 的 wire transfer(电汇)默认最低支付额是 $1000(另收手续费),所以要找客服调到 $100。全程英文沟通,照抄话术即可:
-
-1. 注册 [Payoneer](https://www.payoneer.com),开通**欧元(EUR)收款账户**,拿到它的银行账户信息(银行名、IBAN、SWIFT/BIC——在 Payoneer 后台「收款」→「全球付款服务」里)
-2. Adsterra 后台 → **Payouts** → 收款方式选 **Wire transfer** → **全英文**填写 Payoneer 的 EUR 账户信息并保存
-3. 找 Adsterra 客服(后台 ticket 或右下角 live chat)把最低支付额调到 $100,话术直接复制:
-
-   ```text
-   Hi, I've saved my wire transfer payout information with my Payoneer EUR receiving account. Could you please lower my minimum payout threshold to $100? Thank you!
-   ```
-
-4. 余额到 **$100** 后,再找客服**签一份 payout 协议**(客服会把协议发你,确认金额与账户信息),签完才能发起提现
-5. 款项到 Payoneer 的 EUR 账户后,在 Payoneer 里提现到你的国内银行卡(按 Payoneer 当日汇率结汇)
-
-### 怎么选
-
-- 两边都注册也行(先跑通一条,另一条当备胎)——**不要**等余额攒到快 $100 才去开账户、调门槛,提前把步骤 1-3 做完。
-- 提现费与汇率两家各有标准,以官方页面实时数字为准;大额收款前先用第一笔小额跑通全流程验证一遍。
-
----
-
-## 五、广告平台全景:起步/进阶/成熟三档
+## 三、广告平台全景:起步/进阶/成熟三档
 
 接广告不是一次性决定。流量长起来后,该换"管理型"广告平台(它们替你对接几十家广告主实时竞价,RPM 通常高于 AdSense)。按站点阶段选档,平台名都挂了官网直链:
 
 | 档位 | 平台 | 门槛(2026-08 快照) | 起付/结算 | 一句话定位 |
 | --- | --- | --- | --- | --- |
 | 起步·主力 | [Google AdSense](https://adsense.google.com) | 无流量门槛,内容审核制 | $100,月结 21 日 | 默认起点;完整教程见手册课 22「开广告」+ 本文第二节 |
-| 起步·备胎 | [Adsterra](https://beta.publishers.adsterra.com/referral/tF1usSmNwD) | 零流量门槛,分钟级审核 | USDT $100(首两笔 $20) | AdSense 被拒/等待期的回血位;教程见本文第三节 |
-| 起步·备胎 | [PropellerAds](https://propellerads.com) / [HilltopAds](https://hilltopads.com) | 无流量门槛 | 约 $20-100,按收款方式 | 和 Adsterra 同模式(注册→加站→粘脚本);popunder 类格式体验差,只做兜底 |
+| 起步·备胎 | [PropellerAds](https://propellerads.com) / [HilltopAds](https://hilltopads.com) | 无流量门槛 | 约 $20-100,按收款方式 | AdSense 之外的同模式备选(注册→加站→粘脚本);popunder 类格式体验差,只做兜底 |
 | 进阶 | [Journey by Mediavine](https://www.journeymv.com) | 1,000 sessions/月 + 连 GA4 + 原创 brand-safe 内容 | 平台分成(发布商约七成),月结 | 2026 年起门槛大降,1 千 session 就能上车的正规军 |
 | 进阶 | [Monumetric(Propel 档)](https://www.monumetric.com) | 10,000 pageviews/月,需至少 6 个广告位 | 一次性 $99 安装费,NET-60 | 管理型;小站先算清 $99+两月账期能不能回本 |
 | 进阶·游戏垂直 | [NitroPay](https://nitropay.com) | 100,000 pageviews/月(小站可人工批) | 发布商 80%,NET-7 | Overwolf 旗下,官方定位就是 niche gaming wikis;游戏站到量后的首选候选 |
@@ -261,7 +130,7 @@ Adsterra 的 wire transfer(电汇)默认最低支付额是 $1000(另收手续费
 
 | 你的站(每月) | 主力方案 | 备注 |
 | --- | --- | --- |
-| 0 - 1k sessions | [AdSense](https://adsense.google.com) + [Adsterra](https://beta.publishers.adsterra.com/referral/tF1usSmNwD) 备胎 | 唯一零门槛正规军 |
+| 0 - 1k sessions | [AdSense](https://adsense.google.com) | 唯一零门槛正规军 |
 | 1k - 10k sessions | [Journey by Mediavine](https://www.journeymv.com) | 2026 年起的最低上车点,需连 GA4 |
 | 10k - 100k PV | Journey 续跑 / [Raptive](https://raptive.com)(25k PV 起) / [Monumetric](https://www.monumetric.com) | Monumetric 的 $99 安装费 + NET-60 要先算账 |
 | 100k - 100 万 PV | [NitroPay](https://nitropay.com)(游戏垂直) / Journey / Raptive | 到这档先并行测试 NitroPay 再决定切不切 |
@@ -280,7 +149,7 @@ Adsterra 的 wire transfer(电汇)默认最低支付额是 $1000(另收手续费
 
 ### 三条铁律
 
-1. **同一时期,主力广告平台只挂一家。** 多家横幅混挂 = 广告密度失控(AdSense 政策红线 + 排名双伤)+ 管理复杂 + 单价被稀释。要换平台是"下架旧的、再上新的",不是"往上叠"。(AdSense + Adsterra Direct Link 这类轻量共存不算,红线见第三节)
+1. **同一时期,主力广告平台只挂一家。** 多家横幅混挂 = 广告密度失控(AdSense 政策红线 + 排名双伤)+ 管理复杂 + 单价被稀释。要换平台是"下架旧的、再上新的",不是"往上叠"。
 2. **数字会变,申请前核对官方页面。** 上表门槛/起付是 2026 年 8 月的快照,而且这一行正集体降门槛(Mediavine 从 5 万 sessions 改为收入门槛、Raptive 从 10 万降到 2.5 万、Journey 降到 1 千)——动手前以各家官方 requirements 页面实时数字为准。
 3. **两家明确不推荐**:Ezoic(要求接管 DNS / 走它的代理集成,和 Cloudflare Pages 架构冲突,本模板用户别碰);Media.net(偏美英加 + 金融科技流量,游戏 wiki 不匹配)。
 

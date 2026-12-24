@@ -15,7 +15,7 @@
 | [README](../README.md) | 项目是什么 + 5 分钟跑起来 | 所有人 |
 | [apply-template.md](apply-template.md) | 把 demo 站换成你的游戏(配置层手册) | fork 用户 |
 | [deployment.md](deployment.md) | 部署到 Cloudflare Pages(含 wrangler.toml 大坑 + 数据复盘 + Clarity) | fork 用户 |
-| [ads.md](ads.md) | 广告时机 + AdSense 收款 + Adsterra 接入与收款 + 平台全景三档 + 游戏垂直网络 | 开始赚钱的站长 |
+| [ads.md](ads.md) | 广告时机 + AdSense 收款 + 平台全景三档 + 游戏垂直网络 | 开始赚钱的站长 |
 | [content-format.md](content-format.md) | 怎么写文章(frontmatter 字段表 + 组件用法) | 内容作者 |
 | [seo.md](seo.md) | SEO 工程化 + 外链实操(九渠道逐步教程) + 2026 Google 官方更新记录 | 内容作者 / 好奇的人 |
 | [comments.md](comments.md) | 接入 Giscus 评论 | 需要评论的站长 |
@@ -48,7 +48,7 @@
    + game-selection.md 首日 10 页 ← 用 AI 直接产页(README「用 AI 直接生成内容」章节)
    (批量做内页:对 AI 说「按这份关键词清单批量出页」——/anvil-batch-articles 意图归类→清单→统一提示词→全批验收)
 5. deployment.md          ← 部署上线(⚠️ 必读 wrangler.toml 警告);上线 3-7 天做数据复盘
-6. ads.md                 ← 排名稳定了再开广告;AdSense 收款/Adsterra 接入/平台怎么升级(含游戏垂直)
+6. ads.md                 ← 排名稳定了再开广告;AdSense 收款/平台怎么升级(含游戏垂直)
 7. staying-up-to-date.md  ← 上线后回来看:如何跟上游、如何保持新鲜
 ```
 

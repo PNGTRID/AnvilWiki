@@ -97,14 +97,6 @@ jobs:
           #PUBLIC_ADSENSE_SLOT_STICKY = ""
           #PUBLIC_ADSENSE_SLOT_SIDEBAR = ""
           #PUBLIC_ADSENSE_SLOT_INCONTENT = ""
-          # Adsterra — for each slot you enable, also create public/ads/<name>.html
-          # with the snippet from the Adsterra dashboard (see docs/ads.md).
-          #PUBLIC_ADSTERRA_SLOT_SIDEBAR_300X250 = ""
-          #PUBLIC_ADSTERRA_SLOT_INCONTENT_728X90 = ""
-          #PUBLIC_ADSTERRA_SLOT_NATIVE_BANNER = ""
-          #PUBLIC_ADSTERRA_SLOT_STICKY_320X50 = ""
-          #PUBLIC_ADSTERRA_SLOT_SIDEBAR_160X300 = ""
-          #PUBLIC_ADSTERRA_SLOT_SIDEBAR_160X600 = ""
           #PUBLIC_GA_ID = ""
           # VibeCafé product telemetry — set BOTH to enable, empty = off.
           #PUBLIC_VIBECAFE_PRODUCT_ID = ""
@@ -137,10 +129,7 @@ jobs:
               'PUBLIC_GISCUS_CATEGORY', 'PUBLIC_GISCUS_CATEGORY_ID', 'PUBLIC_GISCUS_MAPPING',
               'PUBLIC_SPONSOR_URL', 'PUBLIC_SPONSOR_IMAGE_URL', 'PUBLIC_CF_BEACON_TOKEN',
               'PUBLIC_ADSENSE_CLIENT', 'PUBLIC_ADSENSE_SLOT_STICKY', 'PUBLIC_ADSENSE_SLOT_SIDEBAR',
-              'PUBLIC_ADSENSE_SLOT_INCONTENT', 'PUBLIC_ADSTERRA_SLOT_SIDEBAR_300X250',
-              'PUBLIC_ADSTERRA_SLOT_INCONTENT_728X90', 'PUBLIC_ADSTERRA_SLOT_NATIVE_BANNER',
-              'PUBLIC_ADSTERRA_SLOT_STICKY_320X50', 'PUBLIC_ADSTERRA_SLOT_SIDEBAR_160X300',
-              'PUBLIC_ADSTERRA_SLOT_SIDEBAR_160X600', 'PUBLIC_GA_ID', 'PUBLIC_GSC_VERIFICATION',
+              'PUBLIC_ADSENSE_SLOT_INCONTENT', 'PUBLIC_GA_ID', 'PUBLIC_GSC_VERIFICATION',
               'PUBLIC_VIBECAFE_PRODUCT_ID', 'PUBLIC_VIBECAFE_AUTH_KEY',
           }
           custom = []
@@ -155,7 +144,7 @@ jobs:
           # rewriteWranglerVars (scripts/lib/apply-rewrites.ts, v2.29.0).
           # Re-running this workflow is a documented flow, and the old
           # blank-template reset silently wiped every env the user had
-          # already filled (Giscus / GA / Adsterra / CF beacon / INDEXNOW_KEY).
+          # already filled (Giscus / GA / CF beacon / INDEXNOW_KEY).
           # A GITHUB_TOKEN PR triggers no CI and the in-workflow build stays
           # green anyway (every component is env-gated), so the wipe only
           # surfaced as a dead site after merge. Non-empty values that are
@@ -172,12 +161,6 @@ jobs:
               'PNGTRID/AnvilWiki',
               'R_kgDOT1aRPQ',
               'DIC_kwDOT1aRPc4DDODo',
-              '72f65aae2e14988904cffe17cfe697e2',
-              'e0dce7760389a360cba34b93333ea2d0',
-              '8fabf9ea9ed2d89cba2ff9888f939c26',
-              '89fabda9f10bc13544cae84f0211d77c',
-              'fba4ed072bed8749c56ebcf099b30f0e',
-              'e2ad36227bacdad94a4bfe6a9a6d3dac',
               'G-X10CG7N6P6',
               'cmvdec106000002nyeuo0o767',
               'vc_web_l7OmJ4CD2hLlHkHojq3-M7p0FsluYhiiRjAew-vwKG0',

@@ -1089,8 +1089,7 @@ export function rewriteLocaleJson(
  * Known demo env VALUES that must never survive a rewrite even though the
  * key now carries user data: the demo Giscus config (would point a fork's
  * comments at PNGTRID/AnvilWiki Discussions), both demo SITE_URL hosts, the
- * demo Adsterra unit keys (all six, incl. the 320x50 anchor), the demo
- * GA4 measurement ID, and the demo IndexNow key (forks must not submit
+ * demo GA4 measurement ID, and the demo IndexNow key (forks must not submit
  * URLs under the demo site's ownership key). Exported for tests (a drift
  * guard parses the shipped wrangler.toml against this list).
  */
@@ -1106,13 +1105,6 @@ export const DEMO_VAR_VALUES: readonly string[] = [
   // PUBLIC_GISCUS_CATEGORY is demo leftover is decided by the paired-ID rule
   // in isDemoVarValue below.
   'DIC_kwDOT1aRPc4DDODo',
-  // Demo Adsterra unit keys
-  '72f65aae2e14988904cffe17cfe697e2',
-  'e0dce7760389a360cba34b93333ea2d0',
-  '8fabf9ea9ed2d89cba2ff9888f939c26',
-  '89fabda9f10bc13544cae84f0211d77c',
-  'fba4ed072bed8749c56ebcf099b30f0e',
-  'e2ad36227bacdad94a4bfe6a9a6d3dac',
   // Demo GA4 measurement ID
   'G-X10CG7N6P6',
   // Demo VibeCafé telemetry ids (product + web auth key)
@@ -1188,19 +1180,6 @@ const WRANGLER_VARS_TEMPLATE: VarSpec[] = [
   { key: 'PUBLIC_ADSENSE_SLOT_STICKY', commented: true },
   { key: 'PUBLIC_ADSENSE_SLOT_SIDEBAR', commented: true },
   { key: 'PUBLIC_ADSENSE_SLOT_INCONTENT', commented: true },
-  {
-    key: 'PUBLIC_ADSTERRA_SLOT_SIDEBAR_300X250',
-    comments: [
-      'Adsterra — for each slot you enable, also create public/ads/<name>.html with',
-      'the snippet from the Adsterra dashboard (pattern: docs/ads.md 「广告位怎么挂」).',
-    ],
-    commented: true,
-  },
-  { key: 'PUBLIC_ADSTERRA_SLOT_INCONTENT_728X90', commented: true },
-  { key: 'PUBLIC_ADSTERRA_SLOT_NATIVE_BANNER', commented: true },
-  { key: 'PUBLIC_ADSTERRA_SLOT_STICKY_320X50', commented: true },
-  { key: 'PUBLIC_ADSTERRA_SLOT_SIDEBAR_160X300', commented: true },
-  { key: 'PUBLIC_ADSTERRA_SLOT_SIDEBAR_160X600', commented: true },
   {
     key: 'PUBLIC_VIBECAFE_PRODUCT_ID',
     comments: ['VibeCafé product telemetry — set BOTH this and the auth key to enable.'],
@@ -1365,30 +1344,13 @@ export const DEMO_ARTICLE_IMAGES = [
 ];
 
 /**
- * Demo Adsterra unit-key registry — the unique demo unit key embedded in
- * each public/ads/<name>.html. Classification is content-aware, NOT
- * filename-based: a fork that keeps the standard filenames but pastes its
- * own ad snippets (per docs/ads.md) must survive reruns of apply-template
- * and the setup.yml cleanup (real-fork report: a same-named unit holding
- * user ad code used to be deleted as demo residue). A file counts as demo
- * only while it still contains the demo key below.
+ * Demo public-file classification: every entry is deleted by EXACT NAME —
+ * upstream-owned domain-ops tokens at the public/ root (search-console
+ * verification for the DEMO property, the retired pre-env IndexNow key
+ * file). A fork's own token/key filename can never collide with these
+ * random names, so no content inspection is needed.
  */
-export const DEMO_ADSTERRA_UNIT_MARKERS: Record<string, string> = {
-  'ads/sticky-320x50.html': 'e2ad36227bacdad94a4bfe6a9a6d3dac',
-  'ads/sidebar-300x250.html': '72f65aae2e14988904cffe17cfe697e2',
-  'ads/sidebar-160x300.html': '89fabda9f10bc13544cae84f0211d77c',
-  'ads/sidebar-160x600.html': 'fba4ed072bed8749c56ebcf099b30f0e',
-  'ads/incontent-728x90.html': 'e0dce7760389a360cba34b93333ea2d0',
-  'ads/native-banner.html': '8fabf9ea9ed2d89cba2ff9888f939c26',
-};
-
-export function isDemoPublicFileContent(rel: string, source: string): boolean {
-  // Upstream-owned domain-ops token at the public/ root — search-console
-  // verification for the DEMO property itself. Deleted by exact name: a fork
-  // verifying their own property generates a different random token
-  // filename, so this can never collide with user work.
-  const marker = DEMO_ADSTERRA_UNIT_MARKERS[rel];
-  if (marker) return source.includes(marker);
+export function isDemoPublicFileContent(rel: string, _source: string): boolean {
   return rel === 'google8362d9398114b66b.html' || rel === DEMO_INDEXNOW_KEY_FILE;
 }
 
@@ -1407,16 +1369,6 @@ export const DEMO_INDEXNOW_KEY_FILE = '39a73e7c4264b418baa6757d20446910.txt';
 export const DEMO_PUBLIC_FILES = [
   DEMO_INDEXNOW_KEY_FILE,
   'google8362d9398114b66b.html',
-  // Demo Adsterra unit pages (public/ads/<name>.html) — the demo's ad-unit
-  // keys are config, not template content; a fork follows docs/ads.md and
-  // pastes its own snippets. Keep in sync with setup.yml — pinned by
-  // tests/apply-template.test.ts.
-  'ads/sticky-320x50.html',
-  'ads/sidebar-300x250.html',
-  'ads/sidebar-160x300.html',
-  'ads/sidebar-160x600.html',
-  'ads/incontent-728x90.html',
-  'ads/native-banner.html',
 ];
 
 /** Locale JSONs the demo itself ships — auto-deletable ONLY while still demo content. */

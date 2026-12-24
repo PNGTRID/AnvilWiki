@@ -257,13 +257,6 @@ if (!existsSync(join(scratch, 'src/components/RootGateway.astro'))) {
 if (existsSync(join(scratch, 'public/google8362d9398114b66b.html'))) {
   fail('demo search-console verification file still present — DEMO_PUBLIC_FILES was not cleared');
 }
-// Demo Adsterra unit pages (public/ads/*.html) carry the DEMO's ad-unit keys —
-// config, not template content (DEMO_PUBLIC_FILES). Vacuous until committed.
-for (const unit of ['sticky-320x50', 'sidebar-300x250', 'sidebar-160x300', 'sidebar-160x600', 'incontent-728x90', 'native-banner']) {
-  if (existsSync(join(scratch, 'public', 'ads', `${unit}.html`))) {
-    fail(`demo ad unit page still present after fork init: public/ads/${unit}.html — DEMO_PUBLIC_FILES was not cleared`);
-  }
-}
 // Site-type registry layer, game-wiki side: a game-wiki fork init clears the
 // coupon-hub AND tutorial-hub demo articles everywhere (cross-preset, both
 // locales) — no orphan content for categories the narrowed nav no longer has.
@@ -318,7 +311,6 @@ const checks = [
   ['wrangler.toml has exactly one [vars] section (line-anchored rewrite)', (readFileSync(join(scratch, 'wrangler.toml'), 'utf8').match(/^\[vars\]/gm) || []).length === 1],
   ['wrangler.toml carries no demo Giscus VALUES', !readFileSync(join(scratch, 'wrangler.toml'), 'utf8').includes('PUBLIC_GISCUS_REPO = "PNGTRID')],
   ['wrangler.toml demo-intro warning block removed', !readFileSync(join(scratch, 'wrangler.toml'), 'utf8').includes('FORKERS READ THIS FIRST')],
-  ['wrangler.toml carries no demo Adsterra KEYS (slot lines commented or absent — demo unit keys are config)', !/^\s*PUBLIC_ADSTERRA_SLOT_\w+ += +"[0-9a-f]{16,}"/m.test(readFileSync(join(scratch, 'wrangler.toml'), 'utf8'))],
 ];
 for (const [name, ok] of checks) {
   console.log(`  ${ok ? '✅' : '❌'} ${name}`);

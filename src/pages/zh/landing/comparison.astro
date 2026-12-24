@@ -6,7 +6,6 @@
  * 被 apply-template 清理。
  */
 import LandingLayout from '~/components/landing/LandingLayout.astro';
-import AdsterraSlotPair from '~/components/ads/AdsterraSlotPair.astro';
 import ComparisonPage from '~/components/landing/ComparisonPage.astro';
 import { landingContent } from '~/config/landing';
 import { siteUrl } from '~/config/site';
@@ -25,8 +24,5 @@ const alternates = [
   pageDescription={t.comparisonPage.subtitle}
   togglePath="/landing/comparison/"
 >
-  {/* Adsterra pair: 728×90 above the comparison, responsive native after it. */}
-  <AdsterraSlotPair>
-    <ComparisonPage t={t} />
-  </AdsterraSlotPair>
+  <ComparisonPage t={t} />
 </LandingLayout>

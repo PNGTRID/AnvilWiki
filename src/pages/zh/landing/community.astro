@@ -6,7 +6,6 @@
  * the whole landing layer by apply-template (lives under src/pages/zh/landing/).
  */
 import LandingLayout from '~/components/landing/LandingLayout.astro';
-import AdsterraSlotPair from '~/components/ads/AdsterraSlotPair.astro';
 import CommunityHighlights from '~/components/landing/CommunityHighlights.astro';
 import Community from '~/components/landing/Community.astro';
 import { landingContent } from '~/config/landing';
@@ -27,10 +26,7 @@ const alternates = [
   togglePath="/landing/community/"
   wide
 >
-  {/* Adsterra pair: 728×90 above the digest, responsive native after it. */}
-  <AdsterraSlotPair>
-    <CommunityHighlights t={t} />
-  </AdsterraSlotPair>
+  <CommunityHighlights t={t} />
   <!-- 微信二维码浮层——页面文案指向右下角二维码，本页自行挂载（与落地页首页一致）。 -->
   <Community t={t} />
 </LandingLayout>

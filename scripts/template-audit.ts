@@ -314,20 +314,19 @@ check(() => {
 });
 
 check(() => {
-  // Demo public/ residue: the upstream search-console verification token plus
-  // the demo Adsterra unit pages (public/ads/<name>.html) — they carry the
-  // DEMO's ad-unit keys (config, not template content), so a fork must not
-  // inherit them. apply-template's clearDemoAssets and setup.yml delete them;
-  // this check catches repos that predate those lists or missed the step.
+  // Demo public/ residue: upstream-owned tokens at the public/ root (the
+  // search-console verification token, the retired pre-env IndexNow key
+  // file). apply-template's clearDemoAssets and setup.yml delete them; this
+  // check catches repos that predate those lists or missed the step.
   const found = DEMO_PUBLIC_FILES.filter((f) => {
     const rel = path.join('public', f);
     if (!exists(rel)) return false;
     return isDemoPublicFileContent(f, read(rel));
   }).map((f) => `public/${f}`);
   if (found.length > 0) {
-    warn(`demo public/ files still present (${found.length}): ${found.join(', ')} — deleted by apply-template / setup.yml; on a fork they leak demo ad-unit keys.`);
+    warn(`demo public/ files still present (${found.length}): ${found.join(', ')} — deleted by apply-template / setup.yml; on a fork they leak demo domain tokens.`);
   } else {
-    ok('no demo public/ residue (search-console token + ads unit pages)');
+    ok('no demo public/ residue (search-console token + retired IndexNow key file)');
   }
 });
 
@@ -400,8 +399,8 @@ check(() => {
   // Full-registry scan (audit round 21): the cleanup channels cover every
   // DEMO_VAR_VALUES entry, but this audit tool previously only looked at
   // SITE_URL + Giscus — a fork that skipped apply-template shipped demo
-  // GA4/Adsterra/IndexNow values with no warning (demo GA4 would receive the
-  // fork's analytics; demo ad-unit keys would render the demo's ads).
+  // GA4/IndexNow values with no warning (demo GA4 would receive the
+  // fork's analytics).
   const section = read('wrangler.toml').match(/(?:^|\n)\[vars\]\r?\n([\s\S]*?)(?=\r?\n\[|$)/)?.[1] ?? '';
   const hits: string[] = [];
   for (const line of section.split(/\r?\n/)) {
@@ -409,7 +408,7 @@ check(() => {
     if (m && DEMO_VAR_VALUES.includes(m[2])) hits.push(m[1]);
   }
   if (hits.length > 0) {
-    warn(`wrangler.toml [vars] still carries demo value(s) (${hits.join(', ')}) — demo analytics/ads/IndexNow config sends fork data to the demo site. Run pnpm apply-template or edit [vars] (docs/deployment.md).`);
+    warn(`wrangler.toml [vars] still carries demo value(s) (${hits.join(', ')}) — demo analytics/IndexNow config sends fork data to the demo site. Run pnpm apply-template or edit [vars] (docs/deployment.md).`);
   } else {
     ok('wrangler.toml [vars] carries no demo values (full DEMO_VAR_VALUES scan)');
   }

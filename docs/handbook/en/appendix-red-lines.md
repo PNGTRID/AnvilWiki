@@ -29,7 +29,7 @@ Sixty seconds before publishing anything or running any growth move. No gray zon
 | Clicking your own ads, recruiting clicks | Invalid activity — the most common ban | Use preview tools to check |
 | Applying on a pages.dev domain | Almost never passes; rejections follow the account | Own domain first (Lesson 18) |
 | PIN unverified for four months | Ad serving pauses; income stops | Real address, verify on arrival (Lesson 23) |
-| Popunder ads on a site running AdSense | Violates Google's ad placement policies | Choose one; Adsterra non-popunder formats (docs/ads.md) |
+| Popunder ads on a site running AdSense | Violates Google's ad placement policies | Choose one — whichever network you run, no popunders alongside AdSense (docs/ads.md) |
 
 ## Backlinks
 

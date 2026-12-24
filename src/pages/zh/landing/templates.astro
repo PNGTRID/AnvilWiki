@@ -6,7 +6,6 @@
  * src/config/landing-templates.ts)。随整个 landing 层被 apply-template 清理。
  */
 import LandingLayout from '~/components/landing/LandingLayout.astro';
-import AdsterraSlotPair from '~/components/ads/AdsterraSlotPair.astro';
 import TemplatesPage from '~/components/landing/TemplatesPage.astro';
 import { templatesContent } from '~/config/landing-templates';
 import { siteUrl } from '~/config/site';
@@ -25,8 +24,5 @@ const alternates = [
   pageDescription={t.subtitle}
   togglePath="/landing/templates/"
 >
-  {/* Adsterra pair: 728×90 above the cards, responsive native after them. */}
-  <AdsterraSlotPair>
-    <TemplatesPage t={t} />
-  </AdsterraSlotPair>
+  <TemplatesPage t={t} />
 </LandingLayout>

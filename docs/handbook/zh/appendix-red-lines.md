@@ -29,7 +29,7 @@ updated: 2026-09-02
 | 点击自己的广告、让别人点 | 无效点击,封号最常见原因 | 想看效果用预览工具 |
 | 用 pages.dev 免费域名申请 | 基本过不了审,拒录跟账户走 | 先买自有域名(课 18) |
 | PIN 四个月不验证 | 广告展示被暂停,收入断档 | 地址真实、收到就验(课 23) |
-| 挂 AdSense 的站再挂 popunder 类广告 | 违反 Google 广告投放政策 | 二选一;Adsterra 用非 popunder 格式(docs/ads.md) |
+| 挂 AdSense 的站再挂 popunder 类广告 | 违反 Google 广告投放政策 | 二选一——不管哪家网络,挂 AdSense 就别碰 popunder(docs/ads.md) |
 
 ## 外链类
 

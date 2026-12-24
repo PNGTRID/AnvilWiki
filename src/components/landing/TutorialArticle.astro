@@ -52,11 +52,10 @@ const presetLine = meta ? t.tutorials.presetCta[meta.preset] : '';
   <div class="mx-auto grid max-w-6xl grid-cols-1 justify-center gap-8 lg:grid-cols-[minmax(0,1fr)_13rem]">
     <article data-pagefind-body class="mx-auto w-full min-w-0 max-w-3xl xl:mx-0">
       <!--
-        AdsterraSlot intentionally not mounted at the top of content (the
-        handbook/landing-root 700×240 native-banner pattern): the tail CTA
-        card owns this article's conversion slot, and stacking a banner above
-        it competed with the fork CTA on mobile (measured on the handbook
-        layout). If a banner is wanted later, mirror HandbookChapter's
+        No ad mounted at the top of content: the tail CTA card owns this
+        article's conversion slot, and stacking a banner above it competed
+        with the fork CTA on mobile (measured on the handbook layout).
+        If a banner is wanted later, mirror the article-page end-of-content
         placement — do not put one INSIDE the trio.
       -->
 

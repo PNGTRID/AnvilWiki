@@ -574,11 +574,8 @@ function clearDemoAssets(keptSrcs: readonly string[] = []) {
       }
     }
   }
-  // Demo public files, classified by content: a demo Adsterra unit is
-  // removed only while it still carries the demo unit key, so a fork that
-  // pasted its own snippets into the standard filenames (docs/ads.md)
-  // survives reruns. The demo GSC token is the one exact-name exception —
-  // a fork's own token filename can never collide.
+  // Demo public files: upstream-owned tokens at the public/ root, deleted
+  // by exact name — a fork's own token/key filename can never collide.
   for (const file of DEMO_PUBLIC_FILES) {
     const p = path.resolve(ROOT, 'public', file);
     if (!fs.existsSync(p)) continue;

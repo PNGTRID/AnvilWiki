@@ -17,7 +17,6 @@ import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test, vi } from 'vitest';
 import {
-  DEMO_ADSTERRA_UNIT_MARKERS,
   DEMO_ARTICLE_IMAGES,
   DEMO_COVERS,
   DEMO_DOMAINS,
@@ -241,9 +240,6 @@ describe('rewriteWranglerVars is value-aware (a re-run must not wipe the user en
     expect(out).toContain('PUBLIC_GISCUS_REPO_ID = ""');
     expect(out).toContain('PUBLIC_GISCUS_CATEGORY = ""');
     expect(out).toContain('PUBLIC_GISCUS_CATEGORY_ID = ""');
-    // The demo Adsterra/GA values never leak: the shipped file's live unit keys
-    // are all demo values, so they reset to the commented blank template lines.
-    expect(out).not.toContain('72f65aae2e14988904cffe17cfe697e2');
     expect(out).toContain('#PUBLIC_GA_ID = ""');
   });
 
@@ -607,33 +603,16 @@ describe('demo asset inventories stay in sync with setup.yml (drift has shipped 
     expect(yml).not.toMatch(/rm -rf public\/images\/articles/);
   });
 
-  test('demo public-file detection is content-aware for Adsterra units', () => {
-    for (const [rel, marker] of Object.entries(DEMO_ADSTERRA_UNIT_MARKERS)) {
-      expect(isDemoPublicFileContent(rel, `before ${marker} after`), rel).toBe(true);
-      expect(isDemoPublicFileContent(rel, 'user-owned-ad-unit-key'), rel).toBe(false);
-    }
+  test('demo public files are classified by exact name (fork-owned files can never collide)', () => {
     expect(
       isDemoPublicFileContent('google8362d9398114b66b.html', 'verification token'),
     ).toBe(true);
-  });
-
-  test('every demo public file is covered by the content registry (no silent-keep holes)', () => {
-    for (const rel of DEMO_PUBLIC_FILES) {
-      // The exact-name files (search-console token, retired pre-env IndexNow
-      // key file) have no content marker — their identity IS the name.
-      if (rel === 'google8362d9398114b66b.html' || rel === DEMO_INDEXNOW_KEY_FILE) continue;
-      expect(DEMO_ADSTERRA_UNIT_MARKERS, `${rel} has no demo unit marker`).toHaveProperty(rel);
-    }
     // The retired key file is deleted by exact name regardless of content —
     // forks initialized from older trees must lose it on the next rerun.
     expect(isDemoPublicFileContent(DEMO_INDEXNOW_KEY_FILE, 'any content')).toBe(true);
-    // Registry keys must match the shipped demo unit files — a regenerated
-    // demo key without updating the registry would silently keep demo
-    // residue in forks (isDemoPublicFileContent defaults to keep).
-    for (const [rel, marker] of Object.entries(DEMO_ADSTERRA_UNIT_MARKERS)) {
-      const source = readFileSync(join(repoRoot, 'public', rel), 'utf8');
-      expect(source, rel).toContain(marker);
-    }
+    // Any other public/ file — including a fork's own ads/ tokens or pages —
+    // is never classified as demo residue (defaults to keep).
+    expect(isDemoPublicFileContent('ads/my-own-unit.html', 'my own ad code')).toBe(false);
   });
 
   test('the inventories do not overlap', () => {

@@ -26,8 +26,6 @@ import TemplateBridge from '~/components/landing/TemplateBridge.astro';
 import CommunitySites from '~/components/landing/CommunitySites.astro';
 import FinalCta from '~/components/landing/FinalCta.astro';
 import Community from '~/components/landing/Community.astro';
-import AdsterraSlotPair from '~/components/ads/AdsterraSlotPair.astro';
-import AdsterraSlot from '~/components/ads/AdsterraSlot.astro';
 import { landingContent } from '~/config/landing';
 import { siteUrl } from '~/config/site';
 import { tutorialsForLocale } from '~/lib/landing-tutorials';
@@ -45,24 +43,12 @@ const alternates = [
       floating WeChat QR widget stays OUTSIDE the marker so its card copy
       never surfaces as a search result. */}
   <div data-pagefind-body>
-    {/* Top-of-content native banner — compact 700×240 slot (renders ~218px
-        tall), the smaller sibling of the full-width reference mount. Width
-        is load-bearing: narrower iframes flip the responsive script to a
-        taller vertical card stack. */}
-    <AdsterraSlot name="native-banner" width={700} height={240} />
     <LandingHero t={t} />
     <DirectionCards t={t} locale="zh" tutorials={tutorials} />
     <AuthorCard t={t} />
-    {/* Adsterra pair: 728×90 after the bridge (mid-page), responsive native
-        after CommunitySites; FinalCta keeps its position after the native
-        unit via the pair's `after` slot. */}
-    <AdsterraSlotPair>
-      <TemplateBridge t={t} />
-      <CommunitySites t={t} />
-      <Fragment slot="after">
-        <FinalCta t={t} />
-      </Fragment>
-    </AdsterraSlotPair>
+    <TemplateBridge t={t} />
+    <CommunitySites t={t} />
+    <FinalCta t={t} />
   </div>
   <Community t={t} />
 </LandingLayout>

@@ -1,9 +1,9 @@
 ---
-title: How to Set Up Website Ads - AdSense and Adsterra From Application to Payout
+title: How to Set Up Website Ads - AdSense From Application to Payout
 description: "Set up display ads on a content site: the AdSense application that passes review, placements that do not wreck the page, and how payouts actually arrive."
 order: 9
-updated: 2026-11-02
-tldr: "Display ads are the baseline monetization for content sites: apply to AdSense with original content and a reachable contact page, place ads where they do not fight the content, and layer a second network like Adsterra only after the first is stable. The template ships ad slots as built-in, env-gated components — ad keys go in config, ads render when set and vanish when not. Payouts arrive monthly once you clear the threshold and verify identity and payment address."
+updated: 2026-12-24
+tldr: "Display ads are the baseline monetization for content sites: apply to AdSense with original content and a reachable contact page, and place ads where they do not fight the content. The template ships ad slots as built-in, env-gated components — ad keys go in config, ads render when set and vanish when not. Payouts arrive monthly once you clear the threshold and verify identity and payment address."
 ---
 
 ## When is a site ready for display ads?
@@ -30,10 +30,6 @@ Where attention naturally pauses, not where it fights the content: **one leaderb
 
 Two placement rules that protect both revenue and rankings: never push the article's main content below the fold with oversized units at the top, and never run ad formats that open popups or redirect the reader — networks ban accounts for that, and search engines demote pages that host it. The [full comparison of ad networks and formats](/landing/comparison/) covers which units pay and which poison.
 
-## What does Adsterra add, and when?
-
-AdSense is the premium network but strict; **Adsterra accepts newer sites** and pays on different formats (banners, native units, popunders). The practical pattern is AdSense first, Adsterra as a second network on pages or formats AdSense does not fill — the template treats them as parallel env-gated systems so both can run side by side without code changes.
-
 ## How do payouts actually arrive?
 
-Both networks pay monthly, after you clear a threshold (AdSense: $100; Adsterra: $5). Three things must be set up before the first dollar moves: **identity verification** (a government ID for AdSense's PIN/address check), **payment method** (wire transfer details for AdSense — the payee name must match your bank record exactly), and **tax info** (for AdSense, a W-8BEN tax form — for many countries a treaty reduces US withholding to as low as 10–15% on ad earnings). None of these can be faked or rushed; the accounts that get stuck are the ones that set up ads before setting up payout details.
+AdSense pays monthly, after you clear the $100 threshold. Three things must be set up before the first dollar moves: **identity verification** (a government ID for AdSense's PIN/address check), **payment method** (wire transfer details — the payee name must match your bank record exactly), and **tax info** (a W-8BEN tax form — for many countries a treaty reduces US withholding to as low as 10–15% on ad earnings). None of these can be faked or rushed; the accounts that get stuck are the ones that set up ads before setting up payout details.

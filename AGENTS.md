@@ -73,7 +73,7 @@ Content layer (src/content, src/locales)                   — fully replace per
 
 广告系统基于 Google AdSense,3 个广告位(Sticky / Sidebar / InContent)各一个 `<AdSenseSlot position="...">` 组件。`AdSenseSlot` 根据 `position` 读对应的 `PUBLIC_ADSENSE_SLOT_*` 环境变量,渲染 `<ins class="adsbygoogle">` 标签。`PUBLIC_ADSENSE_CLIENT` 或对应 slot ID 为空时组件 `return null` 不渲染(保 Lighthouse 4×100 开箱契约)。AdSense loader 由 `BaseLayout.astro` 在 `<head>` 注入,仅当 `PUBLIC_ADSENSE_CLIENT` 有值时加载。详见 PRD §10。
 
-Adsterra(v2.26.0 起)是并存的第二广告网络:`AdsterraSlot`(每单元一个 `public/ads/<name>.html` + sandbox iframe,env `PUBLIC_ADSTERRA_SLOT_<NAME>` 门控,空=不渲染,与 GA/AdSense 同一同意门控)+ `MobileAnchorAd`(v2.28.0,文章页 320×50 底部锚位,env `PUBLIC_ADSTERRA_SLOT_STICKY_320X50`)。预挂位总清单与接入教程见 `docs/ads.md`,架构见 PRD §10.7,env 全表见 PRD 附录 A.2。
+Adsterra 第二广告网络已于 2026-12-24 整体移除(组件 `AdsterraSlot`/`AdsterraSlotPair`/`MobileAnchorAd`、`public/ads/*.html` 单元页与全部 `PUBLIC_ADSTERRA_SLOT_*` env 已删;历史发版记录见 CHANGELOG)。现存的唯一广告网络是 AdSense;`docs/ads.md` 的平台全景表覆盖第三方备选网络的选型。
 
 ## Conversational Content Authoring (AI-native page generation)
 
