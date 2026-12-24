@@ -137,4 +137,16 @@ export const COMMUNITY_SITES: {
     descriptionZh:
       'Sandustry 的独立工厂自动化攻略站——配方、机器、生产链、世界种子、故障排查与抢先体验版本信息。',
   },
+  {
+    name: 'Defeat Anime RNG Wiki',
+    url: 'https://defeatanimerngwiki.com/',
+    game: 'Defeat Anime RNG',
+    image: '/images/showcase/sites/defeatanimerngwiki.jpg',
+    imageAltEn: 'Screenshot of the Defeat Anime RNG Wiki homepage',
+    imageAltZh: 'Defeat Anime RNG Wiki 首页截图',
+    descriptionEn:
+      'An independent English wiki for the Roblox game Defeat Anime RNG — source-checked codes, beginner guides, and free odds and unit calculators.',
+    descriptionZh:
+      'Roblox 游戏 Defeat Anime RNG 的独立英文 wiki——来源可查的兑换码、入门攻略和免费的掉率与单位计算器。',
+  },
 ];
