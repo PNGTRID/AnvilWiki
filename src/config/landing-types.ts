@@ -272,7 +272,7 @@ export interface LandingContent {
    * Flagship tutorial line (/landing/tutorials + /zh/landing/tutorials) —
    * landing-layer marketing content, removed from forks with the rest of
    * the landing tree. Labels shared by the hub + article pages; the tail
-   * trio (fork CTA → WeChat → same-topic next) is component-rendered so it
+   * pair (fork CTA → same-topic next) is component-rendered so it
    * can never be dropped from an article.
    */
   tutorials: {
@@ -294,9 +294,6 @@ export interface LandingContent {
     presetCta: Record<LandingPreset, string>;
     /** Tail link into the matching handbook lesson ("go deeper" layer). */
     docsHint: string;
-    /** Tail WeChat card (QR itself is the shared /images/wechat-qr.jpg asset). */
-    communityTitle: string;
-    communityHint: string;
     /** Tail "same-topic next" recommendation label. */
     nextInTopicLabel: string;
   };
@@ -321,16 +318,6 @@ export interface LandingContent {
     ctaPrimaryLabel: string;
     ctaSecondaryLabel: string;
     ctaSecondaryHref: string;
-  };
-  community: {
-    title: string;
-    subtitle: string;
-    qrAlt: string;
-    qrCaption: string;
-    qrNote: string;
-    buttonLabel: string;
-    buttonAria: string;
-    closeAria: string;
   };
   footer: {
     tagline: string;

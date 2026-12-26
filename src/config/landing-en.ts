@@ -18,7 +18,7 @@ export const en: LandingContent = {
   description:
     'Learn to build money-making websites on the AnvilWiki template — hands-on tutorials for game wiki hubs, SaaS coupon sites and tutorial knowledge bases: build, get indexed, monetize. Free template, free Cloudflare hosting, 100% of revenue yours.',
   announcement: {
-    text: `AnvilWiki template update log (v${PROJECT_VERSION}): the official site homepage becomes a tutorials-first face — you land on a pick-a-direction entry into the build-and-earn tutorials; plus the flagship tutorial line (/landing/tutorials + Chinese twin) — hands-on guides anchored on what you want to do (build a game codes site, run a SaaS coupon hub, put up a tutorial knowledge base, get indexed, monetize), each ending with the matching template preset CTA, the WeChat group entry and a same-topic next read; the setup CLI now also asks for your site type (game wiki default / coupon hub / tutorial hub) and scaffolds the matching shape. Check-versions gating and audit-rebuild fixes from this cycle are all logged. 26 test suites. Forks: merge upstream and pnpm install as usual. This bar tracks template releases — details & full changelog on GitHub Releases.`,
+    text: `AnvilWiki template update log (v${PROJECT_VERSION}): the official site homepage becomes a tutorials-first face — you land on a pick-a-direction entry into the build-and-earn tutorials; plus the flagship tutorial line (/landing/tutorials + Chinese twin) — hands-on guides anchored on what you want to do (build a game codes site, run a SaaS coupon hub, put up a tutorial knowledge base, get indexed, monetize), each ending with the matching template preset CTA and a same-topic next read; the setup CLI now also asks for your site type (game wiki default / coupon hub / tutorial hub) and scaffolds the matching shape. Check-versions gating and audit-rebuild fixes from this cycle are all logged. 26 test suites. Forks: merge upstream and pnpm install as usual. This bar tracks template releases — details & full changelog on GitHub Releases.`,
     href: RELEASES,
     dismissLabel: 'Dismiss announcement',
   },
@@ -375,7 +375,7 @@ pnpm install && pnpm dev`,
     cta: {
       title: 'Building game content sites too?',
       subtitle:
-        'Scan the QR code (bottom-right) to join the WeChat group, or fork the template and launch your own wiki in about 30 minutes.',
+        'Fork the template and launch your own wiki in about 30 minutes.',
       primaryLabel: 'Fork on GitHub',
       primaryHref: FORK_URL,
       secondaryLabel: 'Read the docs',
@@ -581,9 +581,6 @@ pnpm install && pnpm dev`,
         'When the setup CLI asks for your site type, pick recipe hub — recipe frontmatter and Recipe JSON-LD are built in, with kitchen-tool affiliate slots ready.',
     },
     docsHint: 'Go deeper in the handbook:',
-    communityTitle: 'Building this right now?',
-    communityHint:
-      'The maintainer runs a builder group on WeChat — deployment snags, niche picks, monetization numbers. Scan the code to add the maintainer and get pulled in.',
     nextInTopicLabel: 'Keep reading on this topic',
   },
   finalCta: {
@@ -600,17 +597,6 @@ pnpm install && pnpm dev`,
     ctaPrimaryLabel: 'Fork on GitHub',
     ctaSecondaryLabel: 'Full comparison vs Fandom & more →',
     ctaSecondaryHref: '/landing/comparison/',
-  },
-  community: {
-    title: 'Join the discussion',
-    subtitle:
-      'Questions about deploying your own wiki, feature ideas, or just want to chat about game content sites? Scan the QR code to add the maintainer on WeChat and join the group.',
-    qrAlt: 'WeChat QR code — scan to add the maintainer and join the discussion group',
-    qrCaption: 'Scan with WeChat',
-    qrNote: 'WeChat group · 中文/English both welcome',
-    buttonLabel: 'Join the group',
-    buttonAria: 'Open the WeChat group QR code',
-    closeAria: 'Close QR code',
   },
   footer: {
     tagline: 'Open-source game wiki site template. Free, fast, beginner-friendly.',

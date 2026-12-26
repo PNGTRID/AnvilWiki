@@ -2,14 +2,14 @@
 /**
  * TutorialArticle — the article body for /landing/tutorials/[slug].
  * Single tutorial page: title header + TL;DR card + prose + the FIXED tail
- * trio from the blueprint (§6.5) — fork CTA (site-type aware) → WeChat group
- * card (QR always rendered, never removable) → same-topic next pick — then a
+ * pair — fork CTA (site-type aware) → same-topic next pick — then a
  * linear prev/next footer. Both the en and zh route twins render through this
- * component, so the trio cannot be dropped from any locale's page.
+ * component, so the pair cannot be dropped from any locale's page.
+ * (2026-12-26: the tail WeChat QR card was removed — WeChat funneling ended.)
  *
  * Pagefind: data-pagefind-body opts the prose into the site-wide search index
  * (handbook precedent — once ANY page marks a body, unmarked pages are
- * excluded site-wide). The tail trio + footer sit inside the article but
+ * excluded site-wide). The tail cards + footer sit inside the article but
  * carry data-pagefind-ignore so CTA copy never becomes a search result.
  */
 import { Icon } from 'astro-icon/components';
@@ -102,7 +102,7 @@ const presetLine = meta ? t.tutorials.presetCta[meta.preset] : '';
         <slot />
       </div>
 
-      {/* ===== Fixed tail trio (blueprint §6.5): CTA → WeChat → same-topic next ===== */}
+        {/* ===== Fixed tail (blueprint §6.5, WeChat card removed 2026-12-26): CTA → same-topic next ===== */}
       <div data-pagefind-ignore class="mt-12 space-y-5">
         <div class="card p-6">
           <h2 class="text-lg font-bold text-foreground">{t.tutorials.ctaTitle}</h2>
@@ -129,34 +129,6 @@ const presetLine = meta ? t.tutorials.presetCta[meta.preset] : '';
                 <Icon name="lucide:arrow-right" class="h-3.5 w-3.5" />
               </a>
             )}
-          </div>
-        </div>
-
-        {/* WeChat entry — the QR renders unconditionally (no JS, no fold):
-            the iron rule is that this slot is never removable and ships
-            expanded. Reuses the shared community copy keys for the QR
-            captions so the widget and this card can't drift apart. */}
-        <div class="card flex flex-col items-center gap-4 p-6 sm:flex-row sm:items-start">
-          <img
-            src="/images/wechat-qr.jpg"
-            alt={t.community.qrAlt}
-            width="480"
-            height="693"
-            loading="lazy"
-            decoding="async"
-            class="w-36 shrink-0 rounded-md"
-          />
-          <div class="text-center sm:text-left">
-            <h2 class="text-lg font-bold text-foreground">{t.tutorials.communityTitle}</h2>
-            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{t.tutorials.communityHint}</p>
-            <p class="mt-3 flex items-center justify-center gap-1 text-xs font-medium text-nav sm:justify-start">
-              <Icon name="lucide:qr-code" class="h-3.5 w-3.5" />
-              {t.community.qrCaption}
-            </p>
-            <p class="mt-1 flex items-center justify-center gap-1 text-xs text-muted-foreground sm:justify-start">
-              <Icon name="lucide:message-circle" class="h-3.5 w-3.5" />
-              {t.community.qrNote}
-            </p>
           </div>
         </div>
 

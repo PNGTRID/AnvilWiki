@@ -25,7 +25,6 @@ import AuthorCard from '~/components/landing/AuthorCard.astro';
 import TemplateBridge from '~/components/landing/TemplateBridge.astro';
 import CommunitySites from '~/components/landing/CommunitySites.astro';
 import FinalCta from '~/components/landing/FinalCta.astro';
-import Community from '~/components/landing/Community.astro';
 import { landingContent } from '~/config/landing';
 import { siteUrl } from '~/config/site';
 import { tutorialsForLocale } from '~/lib/landing-tutorials';
@@ -39,9 +38,7 @@ const alternates = [
 ---
 
 <LandingLayout locale="zh" alternates={alternates}>
-  {/* Pagefind body: the marketing sections are searchable site-wide. The
-      floating WeChat QR widget stays OUTSIDE the marker so its card copy
-      never surfaces as a search result. */}
+  {/* Pagefind body: the marketing sections are searchable site-wide. */}
   <div data-pagefind-body>
     <LandingHero t={t} />
     <DirectionCards t={t} locale="zh" tutorials={tutorials} />
@@ -50,5 +47,4 @@ const alternates = [
     <CommunitySites t={t} />
     <FinalCta t={t} />
   </div>
-  <Community t={t} />
 </LandingLayout>

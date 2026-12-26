@@ -30,7 +30,7 @@ export const zh: LandingContent = {
   description:
     'AnvilWiki 建站赚钱教程——手把手教你用开源模板搭游戏 wiki 攻略站、SaaS 优惠码站、教程知识库站:建站、收录、变现全流程。模板免费、Cloudflare 免费部署、收入 100% 归你。',
   announcement: {
-    text: `AnvilWiki 模板更新日志（v${PROJECT_VERSION}）：官网首页改为「先教程后模板」的门面——打开就是按方向的建站赚钱教程选方向入口；并新增旗舰教程线（/landing/tutorials + 中文版）——围着「你想做的事」写的实操教程（搭游戏兑换码站、开 SaaS 优惠码站、做教程知识库、拿收录、做变现），每篇结尾给出对应模板站点类型的 Fork 指引、微信进群入口与同题材下一篇；初始化 CLI 现在会问你要建什么站（默认游戏 wiki / 优惠码站 / 教程知识库）并直接搭出对应形态。本周期内的 check-versions 门禁与审计重建修复已全量记账。26 个测试套件护航。fork 用户 merge 上游、照常 pnpm install 即可。本条为模板发版通告，非站点故障；详情与完整变更见 GitHub Releases。`,
+    text: `AnvilWiki 模板更新日志（v${PROJECT_VERSION}）：官网首页改为「先教程后模板」的门面——打开就是按方向的建站赚钱教程选方向入口；并新增旗舰教程线（/landing/tutorials + 中文版）——围着「你想做的事」写的实操教程（搭游戏兑换码站、开 SaaS 优惠码站、做教程知识库、拿收录、做变现），每篇结尾给出对应模板站点类型的 Fork 指引与同题材下一篇；初始化 CLI 现在会问你要建什么站（默认游戏 wiki / 优惠码站 / 教程知识库）并直接搭出对应形态。本周期内的 check-versions 门禁与审计重建修复已全量记账。26 个测试套件护航。fork 用户 merge 上游、照常 pnpm install 即可。本条为模板发版通告，非站点故障；详情与完整变更见 GitHub Releases。`,
     href: RELEASES,
     dismissLabel: '关闭公告',
   },
@@ -358,7 +358,7 @@ pnpm install && pnpm dev`,
     expandLabel: '展开全部',
     cta: {
       title: '也在做游戏内容站？',
-      subtitle: '点右下角二维码加群一起讨论，或 fork 模板，30 分钟上线你自己的 wiki 站。',
+      subtitle: 'Fork 模板，30 分钟上线你自己的 wiki 站。',
       primaryLabel: 'GitHub 上 Fork',
       primaryHref: FORK_URL,
       secondaryLabel: '阅读文档',
@@ -555,9 +555,6 @@ pnpm install && pnpm dev`,
       'recipe-hub': '初始化 CLI 问你站点类型时,选食谱站——食谱 frontmatter 与 Recipe JSON-LD 已内建,厨房工具联盟位就绪。',
     },
     docsHint: '操作细节在手册里:',
-    communityTitle: '正在动手做?',
-    communityHint:
-      '主理人在微信上有一个建站交流群——部署卡点、选题、变现数字都在里面聊。扫下面的码加主理人好友,拉你进群。',
     nextInTopicLabel: '同题材继续读',
   },
   finalCta: {
@@ -574,17 +571,6 @@ pnpm install && pnpm dev`,
     ctaPrimaryLabel: 'Fork 本仓库',
     ctaSecondaryLabel: '深度对比 Fandom 等 →',
     ctaSecondaryHref: '/zh/landing/comparison/',
-  },
-  community: {
-    title: '扫码进群,一起讨论',
-    subtitle:
-      '部署自己的 wiki 站有问题?想聊功能建议或游戏内容站怎么做?微信扫码添加主理人好友,拉你进交流群。',
-    qrAlt: '微信二维码——扫码添加主理人好友,进群交流讨论',
-    qrCaption: '微信扫码',
-    qrNote: '交流群 · 中文/English 均可',
-    buttonLabel: '加群交流',
-    buttonAria: '打开微信交流群二维码',
-    closeAria: '关闭二维码',
   },
   footer: {
     tagline: '开源游戏 wiki 站点模板。免费、快速、新手友好。',

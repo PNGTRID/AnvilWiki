@@ -627,7 +627,7 @@ const tutorials = defineCollection({
 登记在 LANDING_PATHS / setup.yml rm 行 / e2e 缺席断言三通道）；handbook 有意 survives fork。
 文件位于 `src/content/tutorials/<locale>/<slug>.md`（plain .md），zh 与 en 复用同一 ASCII slug，
 parity 由 `tests/tutorials.test.ts` 钉死。路由：`/landing/tutorials/`（hub）+ `/landing/tutorials/<slug>/`
-（详情，尾部固定三件套：preset Fork CTA → 微信群二维码 → 同题材下一篇），中文版 `/zh/landing/tutorials/…`。
+（详情，尾部固定两件套：preset Fork CTA → 同题材下一篇；2026-12-26 微信引流撤除，原尾部微信群二维码卡已删），中文版 `/zh/landing/tutorials/…`。
 
 ## 第 7 章 核心模块设计
 

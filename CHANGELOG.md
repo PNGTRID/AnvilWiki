@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **refresh-audit 扩扫教程集合——补 43 篇时代后的保鲜盲区（PR #121 后续）**：`scripts/refresh-audit.ts` 的 BASE 写死 `src/content/wiki`，教程集合（10 篇双语 how-to 且持续扩产）从未进过任何时效视野（11-03 夜巡确认）。新增教程扫描段：阈值 `TUTORIALS_STALE_AFTER_DAYS = 180` 落 `src/lib/content-utils.ts` 单源（常青 how-to 用比 codes 7 天/分类 90 天宽松的半年节奏，调松调紧改一个数），扫 en 侧 `.md`（zh twin 共享 updated，由 tutorials.test 双语铁律 schema 门禁保证，避免重复报对）；P1 行报「platform UI/algorithms drift」。红路径实证：阈值临时置 -1 时 10 篇全部正确开火，恢复 180 后零误报；阈值关系契约测试入 tests/content-utils.test.ts（常青地板 ≥ 分类地板 90）。AGENTS 命令表行同步。
 
+### Removed
+
+- **官网微信引流入口整体撤除（用户 2026-12-26 拍板「不做引流了」，推翻 v2.39.0 尾部三件套「二维码不可移除」铁律）**：删悬浮二维码弹窗组件 `src/components/landing/Community.astro`（右下角 fixed 胶囊+桌面默认展开卡片+脉冲圈+inline 脚本，整组件即弹窗）及其 4 处挂载（en/zh 落地页 + en/zh 社群精华页）；`TutorialArticle.astro` 尾部三件套降为两件套（preset Fork CTA → 同题材下一篇），微信群二维码卡整块移除；`landing-types.ts` 删 `community` 接口块（title/subtitle/qrAlt/qrCaption/qrNote/buttonLabel/buttonAria/closeAria）与 `tutorials.communityTitle/communityHint`（typecheck 强制中英同步删除）；globals.css 删唯一消费者已消失的 `.btn-fab` 孤儿样式；文案同步面——中英公告条删「微信进群入口」表述、社群精华页尾卡 subtitle 去掉「点右下角二维码」死引用（保留 Fork CTA）、landing.astro/zh twin 的 Pagefind 注释与 handboook.test.ts 的「QR 浮层留在标记外」断言随浮层消失一并清理；PRD §6.3 现行架构描述同步两件套（更新记录表历史行不动）。**有意保留**：README 中英二维码段落与 `public/images/wechat-qr.jpg` 资产（用户明确选择 README 暂留，资产为 README 引用所必需）；apply-template LANDING_PATHS / setup.yml rm 行 / e2e 缺席断言三通道对 `public/images/wechat-qr.jpg` 的 fork 清理条目原样保留（skip-missing 安全，防旧 fork 树残留）；社群精华页本体与 llms.txt 条目不动（页面是内容不是引流入口）。用户 README 二维码历史判例（2026-08-19「怎么被你删了」）为本次范围问询的直接依据——官网撤、README 留为用户当面选择。
+
 ## [2.39.0] - 2026-11-01
 
 ### Added

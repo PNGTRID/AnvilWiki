@@ -138,15 +138,13 @@ describe('handbook search contract (Pagefind)', () => {
   it('landing content pages opt into the search index (community digest, comparison, landing home)', () => {
     // 2026-09-13 全站搜索批:搜索入口从 docs 页扩到所有 landing 页,内容侧
     // 同步进索引——社群精华页是用户点名的核心诉求(搜群聊精华要能命中)。
-    // These are page-level bodies; the floating WeChat QR widget stays
-    // unmarked so its card copy never becomes a result.
+    // 2026-12-26 微信引流撤除:悬浮二维码弹窗已删,整页 marketing 区块直接
+    // 进索引,不再需要「浮层留在标记外」的断言。
     expect(src('src/components/landing/CommunityHighlights.astro')).toContain('data-pagefind-body');
     expect(src('src/components/landing/ComparisonPage.astro')).toContain('data-pagefind-body');
     for (const page of ['src/pages/landing.astro', 'src/pages/zh/landing.astro']) {
       const html = src(page);
       expect(html, `${page} marks its sections for Pagefind`).toContain('data-pagefind-body');
-      // QR float must sit outside the marked wrapper (never indexed).
-      expect(html.indexOf('data-pagefind-body')).toBeLessThan(html.indexOf('<Community'));
     }
   });
 
