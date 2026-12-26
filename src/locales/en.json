@@ -243,11 +243,6 @@
           "displayType": "badge-list",
           "highlights": [
             {
-              "label": "ADVENT-2026",
-              "detail": "+250 Gold · expires Dec 25",
-              "badge": "Active"
-            },
-            {
               "label": "ASHENKEEP",
               "detail": "Ashen Keep cosmetic set",
               "badge": "Active"
